@@ -12,7 +12,7 @@
 
 这些技术已经得到了社区的广泛接受和使用，并在不断快速演化。如果开发者希望搭建Docker Swarm集群来进行学习和测试，需要一些繁琐的安装和配置过程，而这些体验对初学者并不友好。通常的建议是利用Docker Machine来在云上构建Swarm集群。目前Docker Machine已经支持了Amazon EC2, Microsoft Azure等国外的公有云和Virtualbox，VMWare vSphere等私有云，但目前没有支持阿里云ECS的驱动。
 
-为此，我提交了支持ECS的Pull Request [https://github.com/docker/machine/pull/1182](https://github.com/docker/machine/pull/1182) 。这个功能能够帮助大家简化在阿里云上部署Docker集群环境的过程，只需几个简单的命令行操作，就可以完成Docker Swarm集群的创建。
+为此，我提交了支持ECS驱动的Pull Request [https://github.com/docker/machine/pull/1925](https://github.com/docker/machine/pull/1182) 。这个功能能够帮助大家简化在阿里云上部署Docker集群环境的过程，只需几个简单的命令行操作，就可以完成Docker Swarm集群的创建。
 
 本文将介绍如何在阿里云上部署和使用Docker集群。 如果需要进行试验，需要满足的先决条件如下：
 
@@ -41,7 +41,7 @@ Swarm与其他的Docker集群方案相比，如 Google Kubernetes和CoreOS Fleet
 
 如果你熟悉Go语言开发，可以从Github直接获取源代码并编译包含ECS driver的Docker Machine。 地址：[https://github.com/denverdino/machine](https://github.com/denverdino/machine)
 
-或者直接从持续集成环境中下载编译结果，这些版本是基于最新的0.3 release的基础上编译完成的。
+或者直接从持续集成环境中下载编译结果，这些版本是基于最新的0.5 开发版的基础上自动编译完成的。
 
 * Windows 64bit: [https://drone.io/github.com/denverdino/machine/files/docker-machine_windows-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/docker-machine_windows-amd64.tgz)
 * Linux 64bit: [https://drone.io/github.com/denverdino/machine/files/docker-machine_linux-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/docker-machine_linux-amd64.tgz)
@@ -58,7 +58,7 @@ sudo mv docker-machine_linux-amd64 /usr/local/bin/docker-machine
 ```
 
 关于Docker Machine的阿里云ECS驱动的详细使用，可参考如下文档
-[https://github.com/denverdino/machine/blob/master/docs/index.md#aliyun](https://github.com/denverdino/machine/blob/master/docs/index.md#aliyun)
+[https://github.com/denverdino/machine/blob/master/docs/drivers/aliyun.md](https://github.com/denverdino/machine/blob/master/docs/drivers/aliyun.md)
 
 或执行如下命令来显示所有可能的配置参数
 
@@ -85,6 +85,8 @@ a47fb27ce0947b9f93b40b1210ff26d4
 export ECS_ACCESS_KEY_ID=<your_access_key_id>
 export ECS_ACCESS_KEY_SECRET=<your_access_key_secret>
 export ECS_REGION=cn-beijing
+# Mirror of docker engine packages
+export MACHINE_DOCKER_INSTALL_URL=http://docker-mirror.oss-cn-hangzhou.aliyuncs.com/
 
 docker-machine create --driver aliyunecs --swarm --swarm-master --swarm-discovery token://a47fb27ce0947b9f93b40b1210ff26d4 --engine-insecure-registry registry.mirrors.aliyuncs.com swarm-ecs-master 
 ```
@@ -173,34 +175,42 @@ ca.pem  cert.pem  config.json  id_rsa  id_rsa.pub  key.pem  server-key.pem  serv
 ```
 ubuntu@ubuntu:~/docker-machine$ docker-machine env --swarm swarm-ecs-master
 export DOCKER_TLS_VERIFY="1"
-export DOCKER_HOST="tcp://182.92.235.65:3376"
+export DOCKER_HOST="tcp://182.92.235.65:2376"
 export DOCKER_CERT_PATH="/home/ubuntu/.docker/machine/machines/swarm-ecs-master"
 export DOCKER_MACHINE_NAME="swarm-ecs-master"
 # Run this command to configure your shell: 
 # eval "$(docker-machine env swarm-ecs-master)"
 ```
 
-
+注意：Docker Swarm Master的访问端口是3376
 可以利用下面的命令在Shell中配置访问Swarm集群所需环境变量
 
 ```
-eval "$(docker-machine env --swarm swarm-ecs-master)"
+export DOCKER_TLS_VERIFY="1"
+export DOCKER_HOST="tcp://182.92.235.65:3376"
+export DOCKER_CERT_PATH="/home/ubuntu/.docker/machine/machines/swarm-ecs-master"
+export DOCKER_MACHINE_NAME="swarm-ecs-master"
 ```
 
 配置成功之后，我们就可以像访问本地Docker环境一样访问Docker集群
 
 ```
 ubuntu@ubuntu:~/docker-machine$ docker version
-Client version: 1.6.2
-Client API version: 1.18
-Go version (client): go1.4.2
-Git commit (client): 7c8fca2
-OS/Arch (client): linux/amd64
-Server version: swarm/0.3.0
-Server API version: 1.16
-Go version (server): go1.3.3
-Git commit (server): 28cd51b
-OS/Arch (server): linux/amd64
+Client:
+ Version:      1.8.0
+ API version:  1.20
+ Go version:   go1.4.2
+ Git commit:   0d03096
+ Built:        Tue Aug 11 17:17:40 UTC 2015
+ OS/Arch:      darwin/amd64
+
+Server:
+ Version:      swarm/0.4.0
+ API version:  1.16
+ Go version:   go1.4.2
+ Git commit:   d647d82
+ Built:        
+ OS/Arch:      linux/amd64
 ubuntu@ubuntu:~/docker-machine$ docker info
 Containers: 4
 Images: 3
