@@ -43,9 +43,10 @@ Swarm与其他的Docker集群方案相比，如 Google Kubernetes和CoreOS Fleet
 
 或者直接从持续集成环境中下载编译结果，这些版本是基于最新的0.5 开发版的基础上自动编译完成的。
 
-* Windows 64bit: [https://drone.io/github.com/denverdino/machine/files/docker-machine_windows-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/docker-machine_windows-amd64.tgz)
-* Linux 64bit: [https://drone.io/github.com/denverdino/machine/files/docker-machine_linux-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/docker-machine_linux-amd64.tgz)
-* Mac OSX 64bit: [https://drone.io/github.com/denverdino/machine/files/docker-machine_darwin-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/docker-machine_darwin-amd64.tgz)
+修改构建流程了，还没有搞定plugin的交叉编译
+_* Windows 64bit: [https://drone.io/github.com/denverdino/machine/files/docker-machine_windows-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/docker-machine_windows-amd64.tgz)_
+_* Linux 64bit: [https://drone.io/github.com/denverdino/machine/files/docker-machine_linux-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/docker-machine_linux-amd64.tgz)_
+_* Mac OSX 64bit: [https://drone.io/github.com/denverdino/machine/files/docker-machine_darwin-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/docker-machine_darwin-amd64.tgz)_
 
 使用前需要将相应的tgz包解压，本文的操作是基于Linux的，请根据你所使用的操作系统做相应的调整。
 
