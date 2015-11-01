@@ -43,9 +43,9 @@ Swarm与其他的Docker集群方案相比，如 Google Kubernetes和CoreOS Fleet
 
 或者直接从持续集成环境中下载阿里云ECS Driver编译结果，这些版本是基于最新的0.5 开发版的基础上自动编译完成的。
 
-_* Windows 64bit: [https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_windows-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_windows-amd64.tgz)_
-_* Linux 64bit: [https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_linux-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_linux-amd64.tgz)_
-_* Mac OSX 64bit: [https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_darwin-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_darwin-amd64.tgz)_
+* Windows 64bit: [https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_windows-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_windows-amd64.tgz)
+* Linux 64bit: [https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_linux-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_linux-amd64.tgz)
+* Mac OSX 64bit: [https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_darwin-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_darwin-amd64.tgz)
 
 我们只在下载文件中包含了阿里云ECS的驱动，需要下载完整Docker Machine，具体请参照 [https://github.com/docker/machine/releases](https://github.com/docker/machine/releases)
 
