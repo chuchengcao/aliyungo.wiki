@@ -41,21 +41,24 @@ Swarm与其他的Docker集群方案相比，如 Google Kubernetes和CoreOS Fleet
 
 如果你熟悉Go语言开发，可以从Github直接获取源代码并编译包含ECS driver的Docker Machine。 地址：[https://github.com/denverdino/machine](https://github.com/denverdino/machine)
 
-或者直接从持续集成环境中下载编译结果，这些版本是基于最新的0.5 开发版的基础上自动编译完成的。
+或者直接从持续集成环境中下载阿里云ECS Driver编译结果，这些版本是基于最新的0.5 开发版的基础上自动编译完成的。
 
-修改构建流程了，还没有搞定plugin的交叉编译
-_* Windows 64bit: [https://drone.io/github.com/denverdino/machine/files/docker-machine_windows-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/docker-machine_windows-amd64.tgz)_
-_* Linux 64bit: [https://drone.io/github.com/denverdino/machine/files/docker-machine_linux-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/docker-machine_linux-amd64.tgz)_
-_* Mac OSX 64bit: [https://drone.io/github.com/denverdino/machine/files/docker-machine_darwin-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/docker-machine_darwin-amd64.tgz)_
+_* Windows 64bit: [https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_windows-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_windows-amd64.tgz)_
+_* Linux 64bit: [https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_linux-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_linux-amd64.tgz)_
+_* Mac OSX 64bit: [https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_darwin-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_darwin-amd64.tgz)_
 
-使用前需要将相应的tgz包解压，本文的操作是基于Linux的，请根据你所使用的操作系统做相应的调整。
+我们只在下载文件中包含了阿里云ECS的驱动，需要下载完整Docker Machine，具体请参照 [https://github.com/docker/machine/releases](https://github.com/docker/machine/releases)
+
+本文的操作介绍是基于Mac OSX的，请根据你所使用的操作系统做相应的调整。
 
 ```
 mkdir docker-machine
 cd docker-machine
-wget https://drone.io/github.com/denverdino/machine/files/docker-machine_linux-amd64.tgz
-tar zxf docker-machine_linux-amd64.tgz
-sudo mv docker-machine_linux-amd64 /usr/local/bin/docker-machine
+# Download and unzip docker-machine 0.5.0 rc4
+curl -L https://github.com/docker/machine/releases/download/v0.5.0-rc4/docker-machine_darwin-amd64.zip > machine.zip && unzip machine.zip && rm machine.zip
+# Download and unzip Aliyun ECS driver
+curl -L https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_darwin-amd64.tgz >driver-aliyunecs.tgz && tar xzvf driver-aliyunecs.tgz && rm driver-aliyunecs.tgz
+mv docker-machine_linux-amd64 /usr/local/bin/docker-machine
 ```
 
 关于Docker Machine的阿里云ECS驱动的详细使用，可参考如下文档
