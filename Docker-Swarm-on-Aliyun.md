@@ -58,7 +58,7 @@ cd docker-machine
 curl -L https://github.com/docker/machine/releases/download/v0.5.0-rc4/docker-machine_darwin-amd64.zip > machine.zip && unzip machine.zip && rm machine.zip
 # Download and unzip Aliyun ECS driver
 curl -L https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_darwin-amd64.tgz >driver-aliyunecs.tgz && tar xzvf driver-aliyunecs.tgz && rm driver-aliyunecs.tgz
-mv docker-machine_linux-amd64 /usr/local/bin/docker-machine
+mv docker-machine* /usr/local/bin
 ```
 
 关于Docker Machine的阿里云ECS驱动的详细使用，可参考如下文档
