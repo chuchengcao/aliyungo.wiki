@@ -16,7 +16,7 @@
 
 本文将介绍如何在阿里云上部署和使用Docker集群。 如果需要进行试验，需要满足的先决条件如下：
 
-* 首先，读者应具备相应的Docker基本概念和使用经验，并需要在本机安装配置Docker开发环境；如果是Windows或Mac用户请先安装 [boot2docker](http://boot2docker.io/)。
+* 首先，读者应具备相应的Docker基本概念和使用经验，并需要在本机安装配置Docker开发环境；如果是Windows或Mac用户请先安装 [docker-toolbox](https://www.docker.com/docker-toolbox)。如果您的docker-toolbox早于1.9，请升级
 * 其次，需要拥有阿里云的账号，http://www.aliyun.com/，并创建Access Key ID和Access Key Secret以供Docker Machine使用ECS开放API创建虚机。
 
 注意：测试过程中会创建相应的虚拟机，请保证账号余额充足并及时释放虚拟机。土豪随意 :-)
@@ -47,15 +47,25 @@ Swarm与其他的Docker集群方案相比，如 Google Kubernetes和CoreOS Fleet
 * Linux 64bit: [https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_linux-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_linux-amd64.tgz)
 * Mac OSX 64bit: [https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_darwin-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_darwin-amd64.tgz)
 
-我们只在下载文件中包含了阿里云ECS的驱动，需要下载完整Docker Machine，具体请参照 [https://github.com/docker/machine/releases](https://github.com/docker/machine/releases)
+我们只在下载文件中包含了阿里云ECS的驱动，需要使用[Docker Machine](https://docs.docker.com/machine/)。
 
-本文的操作介绍是基于Mac OSX的，请根据你所使用的操作系统做相应的调整。
+如果您安装了1.9或以上版本的docker-toolbox，Docker Machine已经被缺省安装。下文的操作介绍是基于Mac OSX的，请根据你所使用的操作系统做相应的调整。
+
+```
+mkdir docker-machine
+# Download and unzip Aliyun ECS driver
+curl -L https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_darwin-amd64.tgz >driver-aliyunecs.tgz && tar xzvf driver-aliyunecs.tgz && rm driver-aliyunecs.tgz
+mv docker-machine* /usr/local/bin
+```
+
+
+如您自己希望自己安装Docker Machine 0.5，可以参照 [https://github.com/docker/machine/releases](https://github.com/docker/machine/releases)。下面的操作介绍是基于Mac OSX的，请根据你所使用的操作系统做相应的调整。
 
 ```
 mkdir docker-machine
 cd docker-machine
-# Download and unzip docker-machine 0.5.0 rc4
-curl -L https://github.com/docker/machine/releases/download/v0.5.0-rc4/docker-machine_darwin-amd64.zip > machine.zip && unzip machine.zip && rm machine.zip
+# Download and unzip docker-machine 0.5.0
+curl -L https://github.com/docker/machine/releases/download/v0.5.0/docker-machine_darwin-amd64.zip > machine.zip && unzip machine.zip && rm machine.zip
 # Download and unzip Aliyun ECS driver
 curl -L https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_darwin-amd64.tgz >driver-aliyunecs.tgz && tar xzvf driver-aliyunecs.tgz && rm driver-aliyunecs.tgz
 mv docker-machine* /usr/local/bin
@@ -318,6 +328,6 @@ dockermachine_web_1   /entrypoint.sh apache2-for ...   Up      112.126.68.35:80-
 
 Docker Machine的ECS扩展只是一个业余时间的项目，如果你有任何建议或意见，或是在使用过程中发现了什么问题请发信给我 (weiyuan.yl@alibaba-inc.com)，或者在Github上与我沟通。
 
-另外感谢焦义和屠虎的合作。
+另外感谢焦义和屠虎的合作，和很多阿里同学的建议。
 
 谢谢
