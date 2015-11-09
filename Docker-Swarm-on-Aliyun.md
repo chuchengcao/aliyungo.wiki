@@ -12,7 +12,7 @@
 
 这些技术已经得到了社区的广泛接受和使用，并在不断快速演化。如果开发者希望搭建Docker Swarm集群来进行学习和测试，需要一些繁琐的安装和配置过程，而这些体验对初学者并不友好。通常的建议是利用Docker Machine来在云上构建Swarm集群。目前Docker Machine已经支持了Amazon EC2, Microsoft Azure等国外的公有云和Virtualbox，VMWare vSphere等私有云，但目前没有支持阿里云ECS的驱动。
 
-为此，我提交了支持ECS驱动的Pull Request [https://github.com/docker/machine/pull/1925](https://github.com/docker/machine/pull/1182) 。这个功能能够帮助大家简化在阿里云上部署Docker集群环境的过程，只需几个简单的命令行操作，就可以完成Docker Swarm集群的创建。
+为此，我提交了支持ECS驱动的Pull Request [https://github.com/docker/machine/pull/1925](https://github.com/docker/machine/pull/1925) 。这个功能能够帮助大家简化在阿里云上部署Docker集群环境的过程，只需几个简单的命令行操作，就可以完成Docker Swarm集群的创建。
 
 本文将介绍如何在阿里云上部署和使用Docker集群。 如果需要进行试验，需要满足的先决条件如下：
 
