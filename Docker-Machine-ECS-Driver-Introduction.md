@@ -3,7 +3,7 @@
 ![docker](http://docs.docker.com/dist/assets/images/logo.png)
 
 Docker Machine是Docker官方编排（Orchestration）项目之一，负责在多种平台上快速安装Docker环境。
-由于Docker Machine与不同平台通信时需要使用不同的通信方式，因此需要不同的Docker Machine Driver支持与平台的通信。
+由于Docker Machine与不同平台通信时需要使用不同的通信方式，因此需要不同的Docker Machine Driver支持与平台的通信，
 Docker Machine ECS Driver就是支持[阿里云](http://www.aliyun.com)ECS平台的驱动。
 
 目前官方Docker Machine内的Driver已包含Amazon EC2, Microsoft Azure等国外的公有云和Virtualbox，VMWare vSphere等私有云，
@@ -44,9 +44,9 @@ Driver的设计可参考[DRIVER_SPEC.md](https://github.com/docker/machine/blob/
 
     （2）如果你只需要binary：直接从持续集成环境中下载阿里云ECS Driver编译结果，这些版本是基于最新的0.5开发版的基础上自动编译完成的：
 
-    * Windows 64bit: [https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_windows-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_windows-amd64.tgz)
-    * Linux 64bit: [https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_linux-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_linux-amd64.tgz)
-    * Mac OSX 64bit: [https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_darwin-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_darwin-amd64.tgz)
+    * Windows 64bit: [docker-machine-driver-aliyunecs_windows-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_windows-amd64.tgz)
+    * Linux 64bit: [docker-machine-driver-aliyunecs_linux-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_linux-amd64.tgz)
+    * Mac OSX 64bit: [docker-machine-driver-aliyunecs_darwin-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_darwin-amd64.tgz)
 
 3. 安装ECS Driver
 
@@ -79,11 +79,12 @@ Driver的设计可参考[DRIVER_SPEC.md](https://github.com/docker/machine/blob/
     export ECS_VSWITCH_ID=<your_vswitchid>
     ```
     
-    注1：由于我朝网络访问docker官方资源会有一些问题，MACHINE_DOCKER_INSTALL_URL这个环境变量请一定配置到如上所示的阿里云镜像站点，
+    注1：由于我大天朝网络访问docker官方资源会有一些问题，MACHINE_DOCKER_INSTALL_URL这个环境变量请一定配置到如上所示的阿里云镜像站点，
     否则可能在创建机器时出现Error Creating machine: Error running provisioning: error installing docker之类的错误。
+    
     注2：如果没有VPC相关配置，请不要配置ECS_VPC_ID和ECS_VSWITCH_ID这两个环境变量。
     
-2. 使用ECS Driver来创建与销毁ECS机器（包含在ECS机器上安装docker）
+2. 使用ECS Driver来创建与删除ECS机器
     
     由于已经配置过环境变量，大部分参数使用环境变量默认就可以了，创建一台带有docker环境的ecs虚拟机的命令如下：
     
@@ -105,7 +106,7 @@ Driver的设计可参考[DRIVER_SPEC.md](https://github.com/docker/machine/blob/
     To see how to connect Docker to this machine, run: docker-machine env dev1
     ```
     
-    可以使用docker-machine ls命令查看创建的包含docker环境机器的情况：
+    可以使用docker-machine ls命令查看创建的包含docker环境的机器的情况：
     
     ```
     $ docker-machine ls
@@ -145,15 +146,6 @@ Driver的设计可参考[DRIVER_SPEC.md](https://github.com/docker/machine/blob/
      - `--aliyunecs-access-key-id`: **required** Your access key ID for the Aliyun ECS API.（阿里云AccessKeyId，默认使用环境变量里的ECS_ACCESS_KEY_ID）
      - `--aliyunecs-access-key-secret`: **required** Your secret access key for the Aliyun ECS API.（阿里云AccessKeySecret，默认使用环境变量里的ECS_ACCESS_KEY_SECRET）
      - `--aliyunecs-disk-size`: The data disk size for /var/lib/docker (in GB)
-     - `--aliyunecs-disk-category`: The category of data disk, the valid values could be "cloud" (default), "cloud_efficiency" or "cloud_ssd". 
-     - `--aliyunecs-image-id`: The image ID of the instance to use Default is the latest Ubuntu 14.04 provided by system
-     - `--aliyunecs-instance-type`: The instance type to run.  Default: `ecs.t1.small`
-     - `--aliyunecs-internet-max-bandwidth`: Maxium bandwidth for Internet access (in Mbps), default 1
-     - `--aliyunecs-private-address-only`: Use the private IP address only
-     - `--aliyunecs-region`: The region to use when launching the instance. Default: `cn-hangzhou`
-     - `--aliyunecs-route-cidr`: The CIDR to use configure the route entry for the instance in VPC. Sample: 192.168.200.0/24
-     - `--aliyunecs-security-group`: Aliyun security group name. Default: `docker-machine`
-     - `--aliyunecs-ssh-password`: SSH password for created virtual machine. Default is random generated.
      - `--aliyunecs-tag`: Tag for the instance.
      - `--aliyunecs-vpc-id`: Your VPC ID to launch the instance in. (required for VPC network only)
      - `--aliyunecs-vswitch-id`: Your VSwitch ID to launch the instance with. (required for VPC network only)
@@ -165,7 +157,7 @@ Driver的设计可参考[DRIVER_SPEC.md](https://github.com/docker/machine/blob/
 总结
 ----
 
-本文简单介绍了Docker Machine ECS Driver的使用方法和相关知识，希望能帮助大家了解Docker Machine，了解ECS。
+本文简单介绍了Docker Machine ECS Driver的使用方法和相关知识，演示了通过ECS Driver创建ECS机器与删除ECS机器的过程，希望能帮助大家了解Docker Machine，了解ECS。
 如果你有任何建议或意见，或是在使用过程中发现了什么问题欢迎发信给作者（weiyuan.yl@alibaba-inc.com），或者在Github上与作者沟通。
 
 谢谢！
