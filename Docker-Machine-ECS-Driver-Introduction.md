@@ -9,9 +9,10 @@ Docker Machine ECS Driver就是支持[阿里云](http://www.aliyun.com)ECS平台
 目前官方Docker Machine内的Driver已包含Amazon EC2, Microsoft Azure等国外的公有云和Virtualbox，VMWare vSphere等私有云，
 但尚未支持[阿里云](http://www.aliyun.com)ECS。
 denverdino因此提交了Docker Machine ECS Driver的[Pull Request](https://github.com/docker/machine/pull/1925)。
-不过由于Docker官方对于Docker Machine Driver的设计调整，目前还未合并此PR。官方计划将Driver从Docker Machine core中分离出去，以第三方插件的形式独立安装。
-Docker官方最新的插件设计需要等待 [#1902](https://github.com/docker/machine/pull/1902)合并后生效。
-本文将主要介绍现有的Docker Machine ECS Driver使用方式和Docker Machine ECS Driver相关的一些知识。
+根据Docker官方最新的插件设计 [#1902](https://github.com/docker/machine/pull/1902)，
+官方已将Driver从Docker Machine core中分离出去，以第三方插件的形式独立安装，并计划增加一个PLUGINS.md文件列出所有可用的第三方Driver插件地址。
+。ECS Driver已经支持了最新的插件设计，可以直接使用，但docker官方目前计划的PLUGINS.md文件尚未放出来，所以需要根据本文的链接下载。
+本文将主要介绍Docker Machine ECS Driver使用方式和Docker Machine ECS Driver相关的一些知识。
 
 Docker Machine Driver的基本概念
 ----
@@ -33,8 +34,8 @@ Driver的设计可参考[DRIVER_SPEC.md](https://github.com/docker/machine/blob/
 ----
 1. 安装Docker Machine
 
-    首先需要安装[docker-toolbox](https://www.docker.com/docker-toolbox), 这是docker的工具包，包含了Docker Machine在内的一系列工具。
-如果要单独安装Docker Machine可以参考官方的单独安装文档 [Install Docker Machine](http://docs.docker.com/machine/install-machine/)，一般建议完整安装docker-toolbox比较方便。
+    Mac和Win用户首先需要安装[docker-toolbox](https://www.docker.com/docker-toolbox), 这是docker的工具包，包含了Docker Machine在内的一系列工具。
+如果是Linux用户，单独安装Docker Machine可以参考官方的安装文档 [Install Docker Machine](http://docs.docker.com/machine/install-machine/)。
 
 2. 获取ECS Driver
 
@@ -50,9 +51,8 @@ Driver的设计可参考[DRIVER_SPEC.md](https://github.com/docker/machine/blob/
 
 3. 安装ECS Driver
 
-    目前Docker的最新插件设计还未正式生效，所以暂且仍然按现有的方法介绍安装ECS Driver。
-    Docker Machine要求Driver的binary在系统路径（$PATH包含的路径）下即可，这样Docker Machine可以直接访问到。
-    所以安装命令其实就是将driver的binary拷贝到了/usr/local/bin目录下，Mac OSX下的命令如下所示：
+    Docker Machine要求Driver的binary在系统路径（Mac OSX为例就是$PATH包含的路径）下即可，这样Docker Machine可以直接访问到。
+    Mac OSX下安装命令其实就是将driver的binary拷贝到了/usr/local/bin目录下，Mac OSX下的命令如下所示：
     
     ```
     mkdir docker-machine
